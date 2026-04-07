@@ -1,49 +1,29 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\UserController;
-use Illuminate\Http\Request;
-use App\Http\Controllers\Phb1Controller;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Đây là nơi bạn có thể đăng ký các route cho ứng dụng của mình.
-| Các route này được tải bởi RouteServiceProvider trong nhóm "web".
-|
-*/
 
-// Trang chủ - hiển thị view welcome
 Route::get('/', function () {
     return view('welcome');
 });
 
-// Route /hello - hiển thị view hello
-Route::get('/hello', function () {
-    return view('hello');
+Route::get('/demo-at06', function () {
+    return view('demo_at06');
 });
 
-// Sử dụng UserController để hiển thị trang hello1
-Route::get('/hello1', [UserController::class, 'show']);
-
-// Nhóm các route liên quan đến giải phương trình và máy tính bỏ túi
-// Trang chính hiển thị form giải phương trình bậc nhất và máy tính
-Route::get('/giaiPhuongTrinhBacNhat', [Phb1Controller::class, 'index']);
-
-// Xử lý logic giải phương trình bậc nhất (POST)
-Route::post('/solve', [Phb1Controller::class, 'solve'])->name('solve');
-
-// Nếu truy cập /solve bằng GET, chuyển hướng về trang nhập liệu
-Route::get('/solve', function () {
-    return redirect('/giaiPhuongTrinhBacNhat');
+Route::get('/demo-at06-menu', function () {
+    return view('demo_at06_menu');
 });
 
-// Xử lý logic máy tính bỏ túi (POST)
-Route::post('/calculate', [Phb1Controller::class, 'calculate'])->name('calculate');
+// Restaurant Năng Cao
+use App\Http\Controllers\RestaurantController;
+Route::get('/restaurant/menu', [RestaurantController::class, 'index']);
+Route::get('/restaurant/create', [RestaurantController::class, 'create']);
+Route::get('/restaurant/manage', [RestaurantController::class, 'manage']);
+Route::post('/restaurant/store', [RestaurantController::class, 'store']);
+Route::get('/restaurant/detail/{id}', [RestaurantController::class, 'show']);
+Route::get('/restaurant/edit/{id}', [RestaurantController::class, 'edit']);
+Route::put('/restaurant/update/{id}', [RestaurantController::class, 'update']);
+Route::delete('/restaurant/delete/{id}', [RestaurantController::class, 'destroy']);
 
-// Nếu truy cập /calculate bằng GET, chuyển hướng về trang nhập liệu
-Route::get('/calculate', function () {
-    return redirect('/giaiPhuongTrinhBacNhat');
-});
+Route::resource('cars', CarController::class);
